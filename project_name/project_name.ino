@@ -3,12 +3,10 @@
 
 
 Application myApplication;
-Composant mesComposants;
 
 void setup() 
 {
   // put your setup code here, to run once:
-  mesComposants.init();
   myApplication.init();
 }
 

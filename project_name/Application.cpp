@@ -21,12 +21,38 @@ Application::~Application()
 void Application::init(void)
 {
   // Code
-    ;
+  Serial.begin(115200);
+
+  // ajout a la fin du vecteur composant
+  m_composants.push_back(&m_bruit); 
+  m_composants.push_back(&m_ecran);
+
+  // init de tt les composants
+  for (Composant* c : m_composants)
+  {
+    c->init();
+  }
+
+
+
 }
 
 
 void Application::run(void)
 {
   // Code
-    ;
+  int niveau = m_bruit.lireValeur();
+
+  if (niveau > 600)
+  {
+    m_ecran.setCouleur(255,0,0);
+    m_ecran.afficher("ALERTE BRUIT !");
+  }
+  else
+  {
+    m_ecran.setCouleur(0,255,0);
+    m_ecran.afficher("OK");
+  }
+
+  delay(200);
 }

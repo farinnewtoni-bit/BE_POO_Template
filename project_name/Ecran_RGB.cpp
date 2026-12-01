@@ -6,9 +6,8 @@
 
 #include "Ecran_RGB.h"
 #include <Wire.h>
+#include <string>
 #include "rgb_lcd.h"
-
-rgb_lcd lcd;
 
 Ecran_RGB::Ecran_RGB()
 {
@@ -24,9 +23,20 @@ Ecran_RGB::~Ecran_RGB()
 
 void Ecran_RGB::init(void)
 {
-  lcd.begin(16, 2);
-  lcd.setRGB(255, 0, 0);
-  lcd.print("hello, world!");
-    ;
+  m_lcd.begin(16, 2);
+  m_lcd.setRGB(255, 255, 255);
+  m_lcd.print("Initialisation..");
 }
 
+void Ecran_RGB::setCouleur(uint8_t r, uint8_t g, uint8_t b)
+{
+  m_lcd.setRGB(r, g, b);
+}
+
+
+void Ecran_RGB::afficher(const char* texte)
+{
+  m_lcd.clear();
+  m_lcd.setCursor(0, 0);
+  m_lcd.print(texte);
+}

@@ -7,6 +7,8 @@
 #define ECRAN_RGB_H_
 
 #include "Actionneur.h"
+#include "rgb_lcd.h"
+
 
 /**
   * @class Ecran_RGB
@@ -14,6 +16,9 @@
 */    
 class Ecran_RGB : public Actionneur
 {
+  private:
+    rgb_lcd m_lcd;
+
   public :   
 
       /**
@@ -31,6 +36,10 @@ class Ecran_RGB : public Actionneur
      * @brief Fonction d'initialisation de l'application
     */
     void init(void);
+
+    void setCouleur(uint8_t r, uint8_t g, uint8_t b);
+
+    void afficher(const char* texte);
 
 };
 #endif

@@ -14,7 +14,11 @@
 */    
 class Capteur : public Composant
 {
+  protected :
+    int m_pin;
+
   public :   
+    Capteur(int pin) : m_pin(pin) {}
 
 };
 #endif

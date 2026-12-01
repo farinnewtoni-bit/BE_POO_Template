@@ -6,12 +6,24 @@
 #ifndef APPLICATION_H_
 #define APPLICATION_H_
 
+#include <vector>
+#include "Composant.h"
+#include "Capteur_Bruit.h"
+#include "Ecran_RGB.h"
+
+
 /**
   * @class Application
   * @brief Classe Application 
 */    
 class Application
 {
+  private:
+    Capteur_Bruit m_bruit;
+    Ecran_RGB m_ecran;
+    std::vector<Composant*> m_composants;
+    int m_seuilBruit;
+
   public :
     /**
      * @fn Application();
