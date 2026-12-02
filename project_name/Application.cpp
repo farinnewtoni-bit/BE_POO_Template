@@ -42,17 +42,22 @@ void Application::run(void)
 {
   // Code
   int niveau = m_bruit.lireValeur();
+  somme += niveau;
+  compteur ++;
+  Serial.println(niveau);
 
-  if (niveau > 600)
-  {
-    m_ecran.setCouleur(255,0,0);
-    m_ecran.afficher("ALERTE BRUIT !");
+  if (millis() - dernier_temps >= 1000) {
+    float moyenne = (float)somme/compteur;
+    if (moyenne > 400){
+      m_ecran.setCouleur(255,0,0);
+      m_ecran.afficher("ALERTE BRUIT !");
+      }
+    else {
+      m_ecran.setCouleur(0,255,0);
+      m_ecran.afficher("OK");
+      }
+    somme = 0;
+    compteur = 0;
+    dernier_temps = millis();
   }
-  else
-  {
-    m_ecran.setCouleur(0,255,0);
-    m_ecran.afficher("OK");
-  }
-
-  delay(200);
 }
