@@ -25,6 +25,10 @@ class Application
     Buzzer m_buzzer;
     std::vector<Composant*> m_composants;
     int m_seuilBruit;
+    long dernier_temps = 0;
+    long somme = 0;
+    int compteur = 0;
+
 
   public :
     /**
