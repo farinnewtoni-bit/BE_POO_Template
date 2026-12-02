@@ -10,6 +10,7 @@
 #include "Composant.h"
 #include "Capteur_Bruit.h"
 #include "Ecran_RGB.h"
+#include "Buzzer.h"
 
 
 /**
@@ -21,6 +22,7 @@ class Application
   private:
     Capteur_Bruit m_bruit;
     Ecran_RGB m_ecran;
+    Buzzer m_buzzer;
     std::vector<Composant*> m_composants;
     int m_seuilBruit;
 

@@ -14,8 +14,13 @@
 */    
 class Actionneur : public Composant
 {
+  protected :
+    int m_pin;
+
   public :   
-    virtual void init(void)=0;;
+    Actionneur(int pin) : m_pin(pin) {}
+ 
+    virtual void init(void)=0;
 
 };
 #endif

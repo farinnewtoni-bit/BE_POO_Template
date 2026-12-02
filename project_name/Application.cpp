@@ -26,6 +26,7 @@ void Application::init(void)
   // ajout a la fin du vecteur composant
   m_composants.push_back(&m_bruit); 
   m_composants.push_back(&m_ecran);
+  m_composants.push_back(&m_buzzer);
 
   // init de tt les composants
   for (Composant* c : m_composants)
@@ -43,15 +44,19 @@ void Application::run(void)
   // Code
   int niveau = m_bruit.lireValeur();
 
-  if (niveau > 600)
+  Serial.println(niveau);
+
+  if (niveau > 100)
   {
     m_ecran.setCouleur(255,0,0);
     m_ecran.afficher("ALERTE BRUIT !");
+    m_buzzer.activer();
   }
   else
   {
     m_ecran.setCouleur(0,255,0);
     m_ecran.afficher("OK");
+    m_buzzer.desactiver();
   }
 
   delay(200);

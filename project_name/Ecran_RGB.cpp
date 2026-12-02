@@ -9,7 +9,7 @@
 #include <string>
 #include "rgb_lcd.h"
 
-Ecran_RGB::Ecran_RGB()
+Ecran_RGB::Ecran_RGB(int pin): Actionneur(pin)
 {
   // Code
   ; 

@@ -25,7 +25,7 @@ class Ecran_RGB : public Actionneur
      * @fn Ecran_RGB();
      * @brief Constructeur par defaut
     */    
-    Ecran_RGB();
+    Ecran_RGB(int pin = -1); //Pas de pin necessaire pour l'ecran rgb
     /**
      * @fn Ecran_RGB();
      * @brief Destructeur

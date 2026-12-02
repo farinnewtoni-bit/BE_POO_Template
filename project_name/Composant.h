@@ -12,6 +12,7 @@
 */    
 class Composant
 {
+
   public :   
     virtual void init(void) = 0;
 
