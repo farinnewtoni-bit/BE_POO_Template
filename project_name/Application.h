@@ -28,6 +28,10 @@ class Application
     long dernier_temps = 0;
     long somme = 0;
     int compteur = 0;
+    static const int TAILLE_MEDIANE = 5;
+    int buffer_median[TAILLE_MEDIANE] = {0};
+    int index_median = 0;
+    int nb_echantillons_median = 0;
 
 
   public :
